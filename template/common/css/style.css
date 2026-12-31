@@ -254,7 +254,8 @@ border-bottom:solid 2px rgb(109, 128, 0);
   margin-top: 50px;
 }
 
-.article-buttons{
+
+.article-buttons, .button-container{
   display: flex;
   position: relative;
   margin-top: 50px;
@@ -263,6 +264,89 @@ border-bottom:solid 2px rgb(109, 128, 0);
   
   /* left: 70%; */
 }
+
+
+/*　岡村追記　開始日　2025/5/17*/
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 70px;
+}
+.content-label {
+  margin-right: 10px;
+  white-space: nowrap; /* 改行を防ぐ */
+
+}
+
+.content-textarea {
+  width: 500px; /* テキストエリアの幅を調整 */
+  height: 190px; /* テキストエリアの高さを調整 */
+  margin-left: 10px;
+}
+
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 80px;
+}
+/*　岡村追記　終了日　2025/5/17*/
+
+.article-edit{
+  margin-right: 30px;
+}
+
+  
+/*　岡村追記　開始日　2025/5/11 */
+.confirmation-message-container{
+  display: flex;
+  position: relative;
+  margin-top: 100px;
+  justify-content: center;
+  align-items: center;
+}
+/*　岡村追記　終了日　2025/5/11*/
+
+/*　岡村追記　開始日　2925/5/11 */
+.confirmation-message{
+   font-size: 20px;
+}
+/*　岡村追記　終了日　2025/5/11 */
+
+/*　岡村追記　開始日　2035/5/9 */
+.article-form-edit, .delete-button {
+  display: flex;
+  margin-right: 30px;
+}
+/*　岡村追記　終了日　2025/5/9 */
+
+.text-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px; /* ボタンとの間隔 */
+}
+
+.text {
+  margin-right: 10px; /* 「本文：」と内容の間隔 */
+}
+
+
+
+.cancel-button{
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
 .article-btn{
   height: 30px;
   width: 80px;
@@ -371,6 +455,7 @@ margin-bottom: 30px;
 
 .footer{
     background-color:rgba(56, 95, 185, 0.875);
+    margin-top: 100px;
     height:120px;
     width: 100%;
 }

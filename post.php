@@ -16,6 +16,7 @@
         $subCategory = @htmlspecialchars($_POST["subCategory"]); // サブカテゴリをhtmlファイルとして正しく値が受け取れるようにする
         $text = htmlspecialchars($_POST["text"]); // 投稿内容
         $createdAt = date("Y-m-d H:i:s"); // 投稿日
+        $updatedAt = date("Y-m-d H:i:s"); //更新日
 
 
         // カテゴリの未入力チェック
@@ -39,6 +40,7 @@
             $subCategory = null;
             $text = null;
             $createdAt = null;
+            $updatedAt = null;
             global $erromMsg; // メッセージを使用できるようにする  
             echo $erromMsg; // メッセージを画面に出力
         }
@@ -103,17 +105,19 @@
         // sqlクエリ(データを挿入する)
         $stmt = $dbh->prepare(
             "insert into articles
-                (user_id, content, created_at, minor_category_id, major_category_id)
+                (user_id, content, created_at, updated_at, minor_category_id, major_category_id)
             values
-                (:user_id, :content, :created_at, :minor_category_id, :major_category_id)"
+                (:user_id, :content, :created_at, :updated_at, :minor_category_id, :major_category_id)"
         );
 
         // 入力値の検証(不正値チェック)
         $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
         $stmt->bindValue(':content', $text, PDO::PARAM_STR);
         $stmt->bindValue(':created_at', $createdAt, PDO::PARAM_STR);
+        $stmt->bindValue(':updated_at', $updatedAt, PDO::PARAM_STR);
         $stmt->bindValue(':minor_category_id', $subCategory, PDO::PARAM_INT);
         $stmt->bindValue(':major_category_id', $mainCategory, PDO::PARAM_INT);
+        
         // SQLを実行する
         $stmt->execute();
 
